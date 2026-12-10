@@ -356,12 +356,13 @@ module TelegramChessPuzzleBot
       cup_tracker = StormCupTracker.new
       cup_tracker.record_daily_winners(date: Date.today, results: results)
       cup_winner_names = cup_tracker.current_winner_names(results)
-      rich_message = StormReport.rich_status(results, mentions, silent_usernames: silent, cup_winner_names: cup_winner_names)
+      silver_winner_names = cup_tracker.current_second_names(results)
+      rich_message = StormReport.rich_status(results, mentions, silent_usernames: silent, cup_winner_names: cup_winner_names, silver_winner_names: silver_winner_names)
       begin
         client.api.call('sendRichMessage', chat_id: chat_id, rich_message: rich_message.to_json, disable_web_page_preview: true)
       rescue Telegram::Bot::Exceptions::ResponseError => e
         warn "[#{Time.now}] sendRichMessage failed: #{e.message}; falling back to Markdown"
-        text = StormReport.manual_status(results, mentions, silent_usernames: silent, cup_winner_names: cup_winner_names)
+        text = StormReport.manual_status(results, mentions, silent_usernames: silent, cup_winner_names: cup_winner_names, silver_winner_names: silver_winner_names)
         client.api.send_message(chat_id: chat_id, text: text, parse_mode: 'Markdown', disable_web_page_preview: true)
       end
       puts "[#{Time.now}] Storm status sent to chat=#{chat_id}"

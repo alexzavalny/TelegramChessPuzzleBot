@@ -100,7 +100,9 @@ module TelegramChessPuzzleBot
       end
 
       cup_names = @cup_tracker.current_winner_names(results)
-      StormReport.append_cup_status_lines(lines, cup_names)
+      silver_names = @cup_tracker.current_second_names(results)
+      StormReport.append_award_status_lines(lines, '🏆', cup_names)
+      StormReport.append_award_status_lines(lines, '🥈', silver_names)
 
       lines.join("\n")
     end
@@ -110,7 +112,8 @@ module TelegramChessPuzzleBot
         results,
         @mentions,
         silent_usernames: @silent_usernames,
-        cup_winner_names: @cup_tracker.current_winner_names(results)
+        cup_winner_names: @cup_tracker.current_winner_names(results),
+        silver_winner_names: @cup_tracker.current_second_names(results)
       )
       all_done_line = '🏆 Все сделали Puzzle Storm сегодня. Красавцы! До завтра молчу.'
       if plain_message.include?(all_done_line)

@@ -32,6 +32,10 @@ module TelegramChessPuzzleBot
       daily_awards(results).fetch(:winners).map { |username| StormReport.display_name_for(username) }
     end
 
+    def current_second_names(results)
+      daily_awards(results).fetch(:seconds).map { |username| StormReport.display_name_for(username) }
+    end
+
     def weekly_counts(date: Date.today)
       weekly_awards(date: date).each_with_object(Hash.new(0)) do |(username, awards), counts|
         cups = awards.fetch('cups')
