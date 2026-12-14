@@ -10,7 +10,6 @@ module TelegramChessPuzzleBot
       'Jefimser' => 'Sergey J',
       'TheErix' => 'Erik G',
       'toyechkina' => 'Ksenija T',
-      'zan00da' => 'Vadim O',
       'GregoryZavalny' => 'Grigorij Z',
       'AlexIsNot' => 'Alex Z'
     }.freeze

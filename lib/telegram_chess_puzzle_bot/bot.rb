@@ -14,8 +14,8 @@ module TelegramChessPuzzleBot
     ANSWER_REGEX = %r{(?:^|\s)/?answer(?:@[A-Za-z0-9_]+)?(?:\s|$)}i
     TEST_REGEX = %r{(?:^|\s)/?test(?:@[A-Za-z0-9_]+)?(?:\s|$)}i
     STORM_REGEX = %r{(?:^|\s)/?storm(?:@[A-Za-z0-9_]+)?(?:\s|$)}i
-    DEFAULT_STORM_USERS = %w[TheErix AlexIsNot Jefimser toyechkina GregoryZavalny zan00da].freeze
-    DEFAULT_STORM_SILENT_USERS = %w[toyechkina GregoryZavalny zan00da].freeze
+    DEFAULT_STORM_USERS = %w[TheErix AlexIsNot Jefimser toyechkina GregoryZavalny gregovskis].freeze
+    DEFAULT_STORM_SILENT_USERS = %w[toyechkina GregoryZavalny].freeze
     DEFAULT_STORM_MENTIONS = {
       'AlexIsNot' => '@alexzavalny',
       'TheErix' => '@erik_grigoriev',

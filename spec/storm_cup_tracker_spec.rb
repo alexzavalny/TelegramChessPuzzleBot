@@ -48,14 +48,14 @@ RSpec.describe TelegramChessPuzzleBot::StormCupTracker do
 
       tracker.record_daily_winners(
         date: Date.new(2026, 10, 5),
-        results: [result('AlexIsNot', 40), result('TheErix', 35), result('Jefimser', 35), missing_result('zan00da')]
+        results: [result('AlexIsNot', 40), result('TheErix', 35), result('Jefimser', 35), missing_result('MissingUser')]
       )
 
       awards = tracker.weekly_awards(date: Date.new(2026, 10, 11))
       expect(awards['AlexIsNot']).to include('cups' => 1, 'silvers' => 0, 'poops' => 0)
       expect(awards['TheErix']).to include('cups' => 0, 'silvers' => 1, 'poops' => 0)
       expect(awards['Jefimser']).to include('cups' => 0, 'silvers' => 1, 'poops' => 0)
-      expect(awards['zan00da']).to include('cups' => 0, 'silvers' => 0, 'poops' => 1)
+      expect(awards['MissingUser']).to include('cups' => 0, 'silvers' => 0, 'poops' => 1)
     end
   end
 

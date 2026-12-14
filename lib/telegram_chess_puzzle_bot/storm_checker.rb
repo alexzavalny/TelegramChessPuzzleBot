@@ -3,6 +3,9 @@
 module TelegramChessPuzzleBot
   class StormChecker
     DATE_FORMAT = '%Y/%-m/%-d'
+    # One participant may use more than one Lichess account. Their best
+    # completed Storm score is used for the day's table and awards.
+    ACCOUNT_ALIASES = { 'gregovskis' => 'GregoryZavalny' }.freeze
 
     Result = Struct.new(:username, :done, :day, :error, keyword_init: true)
 
@@ -12,10 +15,30 @@ module TelegramChessPuzzleBot
     end
 
     def check(usernames)
-      usernames.map { |username| check_one(username) }
+      merge_account_results(usernames.map { |username| check_one(username) })
     end
 
     private
+
+    def merge_account_results(results)
+      canonical_usernames = results.map { |result| canonical_username(result.username) }.uniq
+      canonical_usernames.map do |username|
+        accounts = results.select { |result| canonical_username(result.username) == username }
+        completed = accounts.select(&:done)
+        if completed.any?
+          best = completed.max_by { |result| result.day.fetch('score', 0).to_i }
+          Result.new(username: username, done: true, day: best.day)
+        elsif (available = accounts.find { |result| result.error.nil? })
+          Result.new(username: username, done: false, day: available.day)
+        else
+          Result.new(username: username, done: false, error: accounts.first.error)
+        end
+      end
+    end
+
+    def canonical_username(username)
+      ACCOUNT_ALIASES.find { |alias_name, _| alias_name.casecmp?(username.to_s) }&.last || username
+    end
 
     def check_one(username)
       dashboard = @lichess_client.fetch_storm_dashboard(username, days: 1)
